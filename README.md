@@ -85,13 +85,13 @@ Each row covers one trial of all 18 questions with access to local card, rules a
 | Model | Total / 35.5 | Overview / 8.5 | Specific topics / 12 | Swaps / 15 | Points lost to factual errors |
 |---|---:|---:|---:|---:|---:|
 | GPT-6.3 Astra (same-model grading) | 33.25 | 7.5 | 10.75 | 15 | 0.25 |
+| Claude Opus 5.6 | 28.25 | 3 | 10.75 | 14.5 | 3.25 |
 | GPT-6 Luna | 22.375 | 2.875 | 8.25 | 11.25 | 5.875 |
 | Claude Fable 5.2 | 16 | 3.25 | 7 | 5.75 | 11.5 |
-| Claude Opus 5.5 | 15.75 | 2.75 | 5.5 | 7.5 | 9.75 |
 | GPT-6 Luna (pilot) | 21.625 | 3.625 | 6.5 | 11.5 | 8.625 |
 | Claude Fable 5.1 (pilot) | 16.875 | 3.125 | 5.25 | 8.5 | 12.875 |
 
-**Factual review.** I accepted shorthand when the omitted detail made no practical difference to the play. For example, I waived a one-point toughness error in a combat calculation where only power mattered. I did penalize an answer that said a swap increased the number of cards with mana value six or higher from 14 to 16. The increase was right, but the deck went from 16 to 18.
+**Factual review.** I accepted shorthand when the omitted detail made no practical difference to the play. For example, I waived a one-point toughness error in a combat calculation where only power mattered. In an earlier run, I penalized an answer that said a swap increased the number of cards with mana value six or higher from 14 to 16. The increase was right, but the deck went from 16 to 18.
 
 **How to compare the rows.** The current run uses maximum reasoning effort and GPT-6.3 Astra as the judge, followed by manual review. The pilot used medium reasoning effort and Claude Opus 5 as the judge at high effort. Differences between runs can reflect both settings and grading.
 
@@ -101,17 +101,17 @@ We rescored the saved Arthur 2.6.3 pilot answers using the [2.6.5 rules](SCORING
 
 After going through the responses by hand, yes. Many of the models either suggested lines of play that didn't work, weren't correct to do, or straight up stated a card's text incorrectly. This surprised me considerably, because years of LLM development would surely have reduced these hallucinations greatly, and the LLMs were able to look up card text during their responses. I attribute this mostly to a strange form of overconfience: the LLMs "think" they know what a card does and don't use a tool to look it up, but get it wrong anyways and then it derails their explanations. Here's some examples:
 
-**Two different versions of Highcliff Felidar**
+**Can a 6/6 block Terror of the Peaks?** Claude Fable 5.1 (pilot), Q07
 
-Claude Opus 5.5, Q11
+> If you flip Terror of the Peaks (5 toughness, no evasion) into a board with a 6/6 untapped, you either send it at a player who can't block or it eats a bad trade.
 
-> Highcliff Felidar (damages each opponent's biggest creature)
+Terror of the Peaks is a **5/4 with flying**. Fable got both its toughness and its evasion wrong.
 
-GPT-6 Luna (pilot), Q05
+**What does Highcliff Felidar destroy?** GPT-6 Luna (pilot), Q05
 
 > **Highcliff Felidar:** When it enters the battlefield, it destroys all other creatures with power 4 or greater.
 
-[Highcliff Felidar](https://scryfall.com/card/gn2/1/highcliff-felidar) does no damage and destroys 1 creature per opponent.
+[Highcliff Felidar](https://scryfall.com/card/gn2/1/highcliff-felidar) destroys each opponent's highest power creature.
 
 **Which spells can you counter?** Claude Fable 5.2, Q04
 
