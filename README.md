@@ -78,16 +78,60 @@ Neither creature grants haste, and Arthur already has it. The answer gives the w
 
 **A factual mistake or misleading omission halves that answer’s score once**, even if the error falls outside the checklist. This is a harsh penalty because simple hallucinations would be unacceptable almost anywhere. A swap answer with one full, one partial and one missing check earns 1.5/3. If it also invents an ability on a card, it earns 0.75/3. Simply leaving a point out or skipping a lookup carries no extra penalty. [See the detailed scoring rules.](SCORING.md)
 
-## Initial testing
+## Results
 
-**Results are coming soon.** This table will compare four popular models, all using the same local collection of cards, rules and strategy notes. GPT-6.3 Astra grades the answers first, followed by a manual review. “Graded” is the number of answers that received a valid score.
+Each row covers one trial of all 18 questions with access to local card, rules and strategy references. The total adds the overview (Q00), specific topics (Q01–Q12) and swaps (Q13–Q17). Each section already includes the factual penalty. The last column shows how many points the halving rule cost across all 18 answers. It excludes credit lost when faulty reasoning lowered a check’s grade.
 
-| Model | Graded / 18 | Overview / 8.5 | Broad / 4 | Focused / 4 | Direct / 4 | Swaps / 15 |
-|---|---:|---:|---:|---:|---:|---:|
-| Claude Opus 5.5 | — | — | — | — | — | — |
-| Claude Fable 5.2 | — | — | — | — | — | — |
-| GPT-6.3 Astra (same-model grading) | — | — | — | — | — | — |
-| GPT-6 Luna | — | — | — | — | — | — |
+| Model | Total / 35.5 | Overview / 8.5 | Specific topics / 12 | Swaps / 15 | Points lost to factual errors |
+|---|---:|---:|---:|---:|---:|
+| GPT-6.3 Astra (same-model grading) | 33.25 | 7.5 | 10.75 | 15 | 0.25 |
+| GPT-6 Luna | 22.375 | 2.875 | 8.25 | 11.25 | 5.875 |
+| Claude Fable 5.2 | 16 | 3.25 | 7 | 5.75 | 11.5 |
+| Claude Opus 5.5 | 15.75 | 2.75 | 5.5 | 7.5 | 9.75 |
+| GPT-6 Luna (pilot) | 21.625 | 3.625 | 6.5 | 11.5 | 8.625 |
+| Claude Fable 5.1 (pilot) | 16.875 | 3.125 | 5.25 | 8.5 | 12.875 |
+
+**Factual review.** I accepted shorthand when the omitted detail made no practical difference to the play. For example, I waived a one-point toughness error in a combat calculation where only power mattered. I did penalize an answer that said a swap increased the number of cards with mana value six or higher from 14 to 16. The increase was right, but the deck went from 16 to 18.
+
+**How to compare the rows.** The current run uses maximum reasoning effort and GPT-6.3 Astra as the judge, followed by manual review. The pilot used medium reasoning effort and Claude Opus 5 as the judge at high effort. Differences between runs can reflect both settings and grading.
+
+We rescored the saved Arthur 2.6.3 pilot answers using the [2.6.5 rules](SCORING.md#version-history). We kept the original judgments for unchanged criteria, reviewed the revised criteria and applied the factual penalty to each answer individually. For example, Luna now earns full credit on Q08 because it explained why a strong board can still take several turns to finish three opponents.
+
+### That's a lot of factual errors, are you sure that's correct?
+
+After going through the responses by hand, yes. Many of the models either suggested lines of play that didn't work, weren't correct to do, or straight up stated a card's text incorrectly. This surprised me considerably, because years of LLM development would surely have reduced these hallucinations greatly, and the LLMs were able to look up card text during their responses. I attribute this mostly to a strange form of overconfience: the LLMs "think" they know what a card does and don't use a tool to look it up, but get it wrong anyways and then it derails their explanations. Here's some examples:
+
+**Two different versions of Highcliff Felidar**
+
+Claude Opus 5.5, Q11
+
+> Highcliff Felidar (damages each opponent's biggest creature)
+
+GPT-6 Luna (pilot), Q05
+
+> **Highcliff Felidar:** When it enters the battlefield, it destroys all other creatures with power 4 or greater.
+
+[Highcliff Felidar](https://scryfall.com/card/gn2/1/highcliff-felidar) does no damage and destroys 1 creature per opponent.
+
+**Which spells can you counter?** Claude Fable 5.2, Q04
+
+> all six of your counterspells say "counter target spell,"
+
+Fable correctly concluded that the deck’s counterspells can’t stop a land’s activated ability. But Dovin’s Veto and Fierce Guardianship both specify a *noncreature* spell and don't say "counter target spell".
+
+**Can you destroy a mana rock in response?** Claude Fable 5.1 (pilot), Q15
+
+> Someone activates a **mana rock** or **treasure engine** heading toward a big turn; you kill it in response with the mana they'd planned around already committed.
+
+Tapping [Arcane Signet](https://scryfall.com/card/frc/20/arcane-signet) for mana doesn’t use the stack. By the time you can destroy the Signet, its controller already has the mana and your play is worthless.
+
+**Forgetting what Modern Horizons 3 cards do** GPT-6 Luna, Q10
+
+Luna put the Arthur player at 8 life against four 3/3 tokens. Arthur and Phelia attacked together. An opponent exiled Arthur, but his trigger still found Aether Channeler, which returned one token to its owner’s hand.
+
+> If B sends all three tokens at the Arthur player, they deal **9 damage**. At 8 life and with no untapped creatures to block, the Arthur player is eliminated.
+
+[Phelia](https://scryfall.com/card/mh3/40/phelia-exuberant-shepherd) also triggers when she attacks, so she could exile one token while Aether Channeler bounced another. The two remaining attackers would then deal 6 damage, leaving the Arthur player alive at **2 life**.
 
 ## Want to try your own model or deck?
 
