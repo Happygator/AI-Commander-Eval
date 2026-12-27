@@ -1,0 +1,8 @@
+{
+  "name": "TODO commander name",
+  "version": "2.0",
+  "list": "second.txt",
+  "rubric": "second.rubric.md",
+  "table": "a casual four-player Bracket 3 game",
+  "role": "Private test deck."
+}

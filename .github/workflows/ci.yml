@@ -1,0 +1,33 @@
+name: Commander evaluation
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.11"
+      - name: Check required grading files and excluded paths
+        run: python check_public_files.py
+      - name: Install Inspect
+        run: python -m pip install "inspect-ai==0.3.298"
+      - name: Test a fresh checkout without card or rules downloads
+        run: python -m unittest discover -v
+      - name: Collect all 18 answers with a mock candidate
+        run: >-
+          inspect eval commander.py --model mockllm/model -T mode=closed_book
+          -T prompts_only=true --no-score --display none --log-dir logs/smoke
+      - name: Verify pinned sources and score all modes with mock models
+        if: github.event_name == 'workflow_dispatch'
+        run: |
+          python prepare_references.py --rebuild-cards
+          python check_alignment.py
+          python -m unittest -v check_references
+          python -m unittest discover -v

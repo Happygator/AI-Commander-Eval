@@ -1,0 +1,14 @@
+[project]
+name = "mtg-commander-eval"
+version = "0.6.1"
+description = "Commander strategy, progressive prompts and counterfactuals in Inspect AI"
+requires-python = ">=3.11"
+dependencies = ["inspect-ai==0.3.298"]
+
+[project.optional-dependencies]
+openai = ["openai"]
+anthropic = ["anthropic"]
+google = ["google-genai"]
+
+[tool.uv]
+package = false

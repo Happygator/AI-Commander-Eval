@@ -1,0 +1,8 @@
+{
+  "name": "Arthur, Marigold Knight",
+  "version": "2.6.5",
+  "list": "arthur.txt",
+  "rubric": "arthur.rubric.md",
+  "table": "a casual four-player Bracket 3 game",
+  "role": "Public development deck. The card list and an earlier analysis have been published."
+}
