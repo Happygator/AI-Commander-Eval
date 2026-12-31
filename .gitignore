@@ -78,3 +78,4 @@ Thumbs.db
 .codex_tmp/
 .mypy_cache/
 .ruff_cache/
+Gemini_Key.txt

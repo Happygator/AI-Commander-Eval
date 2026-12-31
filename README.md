@@ -86,8 +86,9 @@ Each row covers one trial of all 18 questions with access to local card, rules a
 |---|---:|---:|---:|---:|---:|
 | GPT-6.3 Astra (hand-graded rubric) | 31.5 | 6.75 | 10.25 | 14.5 | 0.25 |
 | Claude Opus 5.6 | 28.25 | 3 | 10.75 | 14.5 | 3.25 |
-| GPT-6 Luna | 22.375 | 2.875 | 8.25 | 11.25 | 5.875 |
-| Claude Fable 5.2 | 16 | 3.25 | 7 | 5.75 | 11.5 |
+| GPT-6 Luna | 22.875 | 2.875 | 8.75 | 11.25 | 5.375 |
+| Claude Fable 5.2 | 19.25 | 3.25 | 7.75 | 8.25 | 8.25 |
+| Gemini Carbon | 18.125 | 3.375 | 9.5 | 5.25 | 9.625 |
 | GPT-6 Luna (pilot) | 21.625 | 3.625 | 6.5 | 11.5 | 8.625 |
 | Claude Fable 5.1 (pilot) | 16.875 | 3.125 | 5.25 | 8.5 | 12.875 |
 
@@ -95,7 +96,7 @@ Each row covers one trial of all 18 questions with access to local card, rules a
 
 I graded all 18 Astra answers against the rubric by hand to avoid possible confounders with same-model grading. I did, however, keep the LLM-as-a-judge decisions on factual errors there, as Astra's response was too long to thoroughly check every detail by hand.
 
-**How to compare the rows.** The current run uses maximum reasoning effort. Astra graded the other three current models, followed by manual review. The pilot used medium reasoning effort and Claude Opus 5 as the judge at high effort. Differences between rows can reflect both settings and grading.
+**How to compare the rows.** Gemini Carbon ran at high reasoning effort through Antigravity. The other current models used maximum reasoning effort. Astra graded the other four current models. I reviewed flagged passages and used AI to apply my corrections across similar cases. The pilot used medium reasoning effort and Claude Opus 5 as the judge at high effort.
 
 We rescored the saved Arthur 2.6.3 pilot answers using the [2.6.5 rules](SCORING.md#version-history). We kept the original judgments for unchanged criteria, reviewed the revised criteria and applied the factual penalty to each answer individually. For example, Luna now earns full credit on Q08 because it explained why a strong board can still take several turns to finish three opponents.
 
@@ -109,6 +110,7 @@ Counts include only the visible answers to the 18 questions and exclude internal
 | Claude Opus 5.6 | 1,057 | 1,058 | 579 | 1,712 | 19,030 |
 | GPT-6 Luna | 908 | 814 | 340 | 2,915 | 16,337 |
 | Claude Fable 5.2 | 1,129 | 1,089 | 546 | 2,262 | 20,327 |
+| Gemini Carbon | 3,152 | 3,096 | 2,372 | 4,667 | 56,734 |
 | GPT-6 Luna (pilot) | 1,728 | 1,127 | 326 | 10,232 | 31,099 |
 | Claude Fable 5.1 (pilot) | 1,407 | 1,316 | 729 | 2,118 | 25,322 |
 
