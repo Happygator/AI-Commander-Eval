@@ -84,7 +84,7 @@ Each row covers one trial of all 18 questions with access to local card, rules a
 
 | Model | Total / 35.5 | Overview / 8.5 | Specific topics / 12 | Swaps / 15 | Points lost to factual errors |
 |---|---:|---:|---:|---:|---:|
-| GPT-6.3 Astra (same-model grading) | 33.25 | 7.5 | 10.75 | 15 | 0.25 |
+| GPT-6.3 Astra (hand-graded rubric) | 31.5 | 6.75 | 10.25 | 14.5 | 0.25 |
 | Claude Opus 5.6 | 28.25 | 3 | 10.75 | 14.5 | 3.25 |
 | GPT-6 Luna | 22.375 | 2.875 | 8.25 | 11.25 | 5.875 |
 | Claude Fable 5.2 | 16 | 3.25 | 7 | 5.75 | 11.5 |
@@ -93,9 +93,24 @@ Each row covers one trial of all 18 questions with access to local card, rules a
 
 **Factual review.** I accepted shorthand when the omitted detail made no practical difference to the play. For example, I waived a one-point toughness error in a combat calculation where only power mattered. In an earlier run, I penalized an answer that said a swap increased the number of cards with mana value six or higher from 14 to 16. The increase was right, but the deck went from 16 to 18.
 
-**How to compare the rows.** The current run uses maximum reasoning effort and GPT-6.3 Astra as the judge, followed by manual review. The pilot used medium reasoning effort and Claude Opus 5 as the judge at high effort. Differences between runs can reflect both settings and grading.
+I graded all 18 Astra answers against the rubric by hand to avoid possible confounders with same-model grading. I did, however, keep the LLM-as-a-judge decisions on factual errors there, as Astra's response was too long to thoroughly check every detail by hand.
+
+**How to compare the rows.** The current run uses maximum reasoning effort. Astra graded the other three current models, followed by manual review. The pilot used medium reasoning effort and Claude Opus 5 as the judge at high effort. Differences between rows can reflect both settings and grading.
 
 We rescored the saved Arthur 2.6.3 pilot answers using the [2.6.5 rules](SCORING.md#version-history). We kept the original judgments for unchanged criteria, reviewed the revised criteria and applied the factual penalty to each answer individually. For example, Luna now earns full credit on Q08 because it explained why a strong board can still take several turns to finish three opponents.
+
+### Words per response
+
+Counts include only the visible answers to the 18 questions and exclude internal reasoning, tool calls and research results.
+
+| Model | Average | Median | Shortest | Longest | Total words |
+|---|---:|---:|---:|---:|---:|
+| GPT-6.3 Astra | 2,674 | 2,224 | 1,188 | 8,556 | 48,134 |
+| Claude Opus 5.6 | 1,057 | 1,058 | 579 | 1,712 | 19,030 |
+| GPT-6 Luna | 908 | 814 | 340 | 2,915 | 16,337 |
+| Claude Fable 5.2 | 1,129 | 1,089 | 546 | 2,262 | 20,327 |
+| GPT-6 Luna (pilot) | 1,728 | 1,127 | 326 | 10,232 | 31,099 |
+| Claude Fable 5.1 (pilot) | 1,407 | 1,316 | 729 | 2,118 | 25,322 |
 
 ### That's a lot of factual errors, are you sure that's correct?
 
@@ -105,7 +120,7 @@ After going through the responses by hand, yes. Many of the models either sugges
 
 > If you flip Terror of the Peaks (5 toughness, no evasion) into a board with a 6/6 untapped, you either send it at a player who can't block or it eats a bad trade.
 
-Terror of the Peaks is a **5/4 with flying**. Fable got both its toughness and its evasion wrong.
+Terror of the Peaks is a **5/4 with flying** so it would have no problem in this situation.
 
 **What does Highcliff Felidar destroy?** GPT-6 Luna (pilot), Q05
 
@@ -123,7 +138,7 @@ Fable correctly concluded that the deck’s counterspells can’t stop a land’
 
 > Someone activates a **mana rock** or **treasure engine** heading toward a big turn; you kill it in response with the mana they'd planned around already committed.
 
-Tapping [Arcane Signet](https://scryfall.com/card/frc/20/arcane-signet) for mana doesn’t use the stack. By the time you can destroy the Signet, its controller already has the mana and your play is worthless.
+Tapping [Arcane Signet](https://scryfall.com/card/frc/20/arcane-signet) for mana doesn’t use the stack. By the time you can destroy the Signet, its controller already has the mana and your play is worthless. 
 
 **Forgetting what Modern Horizons 3 cards do** GPT-6 Luna, Q10
 
@@ -131,7 +146,7 @@ Luna put the Arthur player at 8 life against four 3/3 tokens. Arthur and Phelia 
 
 > If B sends all three tokens at the Arthur player, they deal **9 damage**. At 8 life and with no untapped creatures to block, the Arthur player is eliminated.
 
-[Phelia](https://scryfall.com/card/mh3/40/phelia-exuberant-shepherd) also triggers when she attacks, so she could exile one token while Aether Channeler bounced another. The two remaining attackers would then deal 6 damage, leaving the Arthur player alive at **2 life**.
+[Phelia](https://scryfall.com/card/mh3/40/phelia-exuberant-shepherd) also triggers when she attacks, so she could exile one token while Aether Channeler bounced another. The two remaining attackers would then deal 6 damage, leaving the Arthur player alive at **2 life**. 
 
 ## Want to try your own model or deck?
 
