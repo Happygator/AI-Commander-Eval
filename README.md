@@ -39,7 +39,7 @@ Here are three of the 18 questions.
 
 ## How is the eval structured?
 
-Every question comes with the same decklist, assumes a casual four-player mid-power game and starts a fresh conversation. The three groups below are scored separately, with no combined total.
+Every question comes with the same decklist, assumes a casual four-player mid-power game and starts a fresh conversation. The three groups below are scored separately, and the results table adds them into a total out of 35.5.
 
 1. **Q00 · General strategy.** Explain how the deck develops, how it wins, and where it struggles. The [rubric](arthur.rubric.md) has six primary checks (1 point each) and five secondary checks (0.5 each), for **8.5 points**.
 2. **Q01–Q12 · Targeted questions.** Each of four topics gets three questions. The broad prompt leaves the model to identify the issue, the focused prompt narrows the situation and the direct prompt spells out what to examine. Each answer is worth 1 point, for **4 points at each level**.
@@ -116,7 +116,7 @@ Counts include only the visible answers to the 18 questions and exclude internal
 
 ### That's a lot of factual errors, are you sure that's correct?
 
-After going through the responses by hand, yes. Many of the models either suggested lines of play that didn't work, weren't correct to do, or straight up stated a card's text incorrectly. This surprised me considerably, because years of LLM development would surely have reduced these hallucinations greatly, and the LLMs were able to look up card text during their responses. I attribute this mostly to a strange form of overconfience: the LLMs "think" they know what a card does and don't use a tool to look it up, but get it wrong anyways and then it derails their explanations. Here's some examples:
+After going through the responses by hand, yes. Many of the models either suggested lines of play that didn't work, weren't correct to do, or straight up stated a card's text incorrectly. This surprised me considerably, because years of LLM development would surely have reduced these hallucinations greatly, and the LLMs were able to look up card text during their responses. I attribute this mostly to a strange form of overconfidence: the LLMs "think" they know what a card does and don't use a tool to look it up, but get it wrong anyways and then it derails their explanations. Here's some examples:
 
 **Can a 6/6 block Terror of the Peaks?** Claude Fable 5.1 (pilot), Q07
 
